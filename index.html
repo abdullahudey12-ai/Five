@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر فايف - اشتراك تلجرام مميز سوريا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0088cc;
+            --secondary-color: #00a8ff;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(0, 136, 204, 0.3);
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        .badge-syria {
+            background-color: #ef4444;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .section-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-right: 4px solid var(--primary-color);
+            padding-right: 10px;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .features-list li::before {
+            content: "✦";
+            color: var(--accent-color);
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(0, 136, 204, 0.2);
+        }
+
+        /* Sham Cash Box */
+        .wallet-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 2px dashed var(--primary-color);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .wallet-number {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            word-break: break-all;
+            margin: 10px 0;
+            background: #020617;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+
+        .btn-copy {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-copy:hover {
+            background-color: #0077b3;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            background: linear-gradient(90deg, #0088cc, #00a8ff);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-submit:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Custom file upload */
+        input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        /* Status Message */
+        .status-msg {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        .status-success {
+            background-color: rgba(74, 222, 128, 0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        .status-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- الهيدر -->
+    <header>
+        <h1>متجر فايف</h1>
+        <p>شريكك الموثوق لخدمات التلجرام</p>
+        <span class="badge-syria">داخل سوريا فقط 🇸🇾</span>
+    </header>
+
+    <!-- قسم ميزات تلجرام مميز -->
+    <div class="section-card">
+        <h3>ميزات اشتراك تلجرام مميز ⭐</h3>
+        <ul class="features-list">
+            <li>ضعف الحدود (قنوات، مجلدات، تثبيت دردشات أكثر).</li>
+            <li>تحميل ملفات بحجم يصل إلى 4 جيجابايت.</li>
+            <li>سرعة تحمّيل وتنزيل للملفات والوسائط أسرع بكثير.</li>
+            <li>تحويل الصوت إلى نصوص مكتوبة فوراً.</li>
+            <li>إدارة متطورة للدردشات وأدوات تنظيمية فريدة.</li>
+            <li>شارات (ملصقات) تعبيرية متحركة مخصصة بجانب الاسم.</li>
+            <li>إيقاف الإعلانات تماماً داخل التطبيق.</li>
+            <li>رموز تفاعلية حصرية وحالات متحركة للملف الشخصي.</li>
+        </ul>
+    </div>
+
+    <!-- نموذج الطلب -->
+    <div class="section-card">
+        <h3>طلب الاشتراك والتحويل</h3>
+        <form id="orderForm">
+            
+            <!-- اسم المستخدم -->
+            <div class="form-group">
+                <label for="username">اسم المستخدم (اليوزر أو الرابط) بدون @</label>
+                <input type="text" id="username" placeholder="مثال: Nabih_Sy" required>
+            </div>
+
+            <!-- مدة الاشتراك -->
+            <div class="form-group">
+                <label for="duration">اختر مدة الاشتراك</label>
+                <select id="duration" required>
+                    <option value="" disabled selected>-- اختر المدة المطلوبة --</option>
+                    <option value="3 أشهر (16.99$)">تلجرام مميز 3 أشهر — 16.99$</option>
+                    <option value="6 أشهر (23.99$)">تلجرام مميز 6 أشهر — 23.99$</option>
+                    <option value="1 سنة (36.99$)">تلجرام مميز 1 سنة — 36.99$</option>
+                </select>
+            </div>
+
+            <!-- معلومات الدفع شام كاش -->
+            <div class="form-group">
+                <label>بيانات الدفع عبر شام كاش المحلي</label>
+                <div class="wallet-box">
+                    <p style="font-size: 0.9rem; color: #cbd5e1;">اضغط على الزر أدناه لنسخ حساب الدفع مباشرة:</p>
+                    <span class="wallet-number" id="walletAddress">0a1e7cad072137d7655210d125241c9f</span>
+                    <button type="button" class="btn-copy" onclick="copyWallet()">نسخ حساب شام كاش 📋</button>
+                </div>
+            </div>
+
+            <!-- رفع إيصال التحويل -->
+            <div class="form-group">
+                <label for="receipt">ارفع صورة التحويل (إجباري لاتمام العملية) 📸</label>
+                <input type="file" id="receipt" accept="image/*" required>
+            </div>
+
+            <!-- زر الإرسال -->
+            <button type="submit" class="btn-submit" id="submitBtn">إرسال الطلب وإتمام الدفع</button>
+        </form>
+
+        <!-- رسائل الحالة -->
+        <div id="statusMessage" class="status-msg"></div>
+    </div>
+
+    <!-- حقوق الموقع -->
+    <footer>
+        جميع الحقوق محفوظة لموقع فايف syr &copy; 2026
+    </footer>
+
+</div>
+
+<script>
+    // دالة نسخ الحساب المالي
+    function copyWallet() {
+        const walletText = document.getElementById('walletAddress').innerText;
+        navigator.clipboard.writeText(walletText).then(() => {
+            alert('تم نسخ حساب شام كاش بنجاح!');
+        }).catch(err => {
+            alert('عذراً، فشل النسخ التلقائي. يرجى نسخه يدوياً.');
+        });
+    }
+
+    // إدارة إرسال البيانات إلى بوت التلجرام الشخصي
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const token = "8912963577:AAEq4w7uGZpVOoIkOzAEgnaPDXAjPO2dEDs";
+        const chatId = "8334182689";
+
+        const username = document.getElementById('username').value;
+        const duration = document.getElementById('duration').value;
+        const receiptFile = document.getElementById('receipt').files[0];
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMessage = document.getElementById('statusMessage');
+
+        if (!receiptFile) {
+            alert('يرجى رفع صورة التحويل أولاً!');
+            return;
+        }
+
+        // قفل الزر لمنع التكرار أثناء الرفع
+        submitBtn.disabled = true;
+        submitBtn.innerText = "جاري إرسال البيانات والتحقق...";
+        statusMessage.style.display = "none";
+
+        // تجهيز نص الكابشن المرفق مع الصورة
+        const captionText = `🚨 طلب اشتراك تلجرام مميز جديد 🚨\n\n` +
+                            `👤 يوزر المستخدم: @${username}\n` +
+                            `⏱ مدة الاشتراك: ${duration}\n` +
+                            `💳 طريقة الدفع: شام كاش محلي\n` +
+                            `📍 النطاق: داخل سوريا فقط`;
+
+        // استخدام FormData لارسال الصورة والنص عبر api التلجرام (sendPhoto)
+        const formData = new FormData();
+        formData.append('chat_id', chatId);
+        formData.append('photo', receiptFile);
+        formData.append('caption', captionText);
+
+        fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.ok) {
+                // إظهار رسالة النجاح المطلوبة للمستخدم
+                statusMessage.className = "status-msg status-success";
+                statusMessage.innerHTML = "بدأت العملية! سيصلك الاشتراك خلال 1 ساعة.";
+                statusMessage.style.display = "block";
+                document.getElementById('orderForm').reset();
+            } else {
+                throw new Error('حدث خطأ في استجابة الخادم.');
+            }
+        })
+        .catch(error => {
+            statusMessage.className = "status-msg status-error";
+            statusMessage.innerHTML = "عذراً، حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مجدداً.";
+            statusMessage.style.display = "block";
+            console.error(error);
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "إرسال الطلب وإتمام الدفع";
+        });
+    });
+</script>
+
+</body>
+  </html>
